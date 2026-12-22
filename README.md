@@ -1,6 +1,6 @@
 # K-Means Image Compression
 
-How much of a photograph can we reconstruct from just 64 small image patches? In this [Jupyter notebook](Habib_Sultani_22061001.ipynb), we implement K-Means from scratch in NumPy and use it to compress a grayscale photograph. With 64 learned patterns, all three handwritten numbers remained readable at **32.56 dB PSNR** while the representation used **32× fewer numerical values**.
+How much of a photograph can we reconstruct from just 64 small image patches? In this [Jupyter notebook](BIL429_22061001_20061083_23060021.ipynb), we implement K-Means from scratch in NumPy and use it to compress a grayscale photograph. With 64 learned patterns, all three handwritten numbers remained readable at **32.56 dB PSNR** while the representation used **32× fewer numerical values**.
 
 Developed by Habib Sultani, Arman Ali, and Abdullah Alrayyis for **BİL429 — Makine Öğrenmesi** at Ondokuz Mayıs University. The notebook explanations are in Turkish.
 
@@ -19,7 +19,7 @@ python -m pip install numpy matplotlib pillow scikit-learn ipykernel jupyterlab
 python -m jupyterlab
 ```
 
-Open `Habib_Sultani_22061001.ipynb`, select the environment's Python kernel, and choose **Restart Kernel and Run All Cells**. The saved outputs also let you inspect the results without running the notebook.
+Open `BIL429_22061001_20061083_23060021.ipynb`, select the environment's Python kernel, and choose **Restart Kernel and Run All Cells**. The saved outputs also let you inspect the results without running the notebook.
 
 To try another JPEG or PNG, update `GORUNTU_YOLU` in Soru 1. Review the close-ups in Soru 4 before choosing `SECILEN` for the error analysis.
 
