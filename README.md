@@ -1,8 +1,8 @@
 # K-Means Image Compression
 
-How much of a photograph can we reconstruct from just 64 small image patches? In this [Jupyter notebook](Habib_Sultani_22061001.ipynb), we implement K-Means from scratch in NumPy and use it to compress a grayscale photograph. With 64 learned patterns, both handwritten numbers remained readable at **35.33 dB PSNR** while the representation used **32× fewer numerical values**.
+How much of a photograph can we reconstruct from just 64 small image patches? In this [Jupyter notebook](Habib_Sultani_22061001.ipynb), we implement K-Means from scratch in NumPy and use it to compress a grayscale photograph. With 64 learned patterns, all three handwritten numbers remained readable at **32.56 dB PSNR** while the representation used **32× fewer numerical values**.
 
-Developed by Habib Sultani and Arman Ali for **BİL429 — Makine Öğrenmesi** at Ondokuz Mayıs University. The notebook explanations are in Turkish.
+Developed by Habib Sultani, Arman Ali, and Abdullah Alrayyis for **BİL429 — Makine Öğrenmesi** at Ondokuz Mayıs University. The notebook explanations are in Turkish.
 
 ## Run the notebook
 
@@ -40,12 +40,12 @@ With 8 × 8 patches, increasing K improved reconstruction quality at the cost of
 
 | Centers | Stored values | Compression ratio | MSE | PSNR |
 |---:|---:|---:|---:|---:|
-| 4 | 4,352 | 60.24× | 89.71 | 28.60 dB |
-| 16 | 5,120 | 51.20× | 37.03 | 32.45 dB |
-| **64** | **8,192** | **32.00×** | **19.06** | **35.33 dB** |
-| 256 | 20,480 | 12.80× | 11.84 | 37.40 dB |
+| 4 | 4,352 | 60.24× | 118.03 | 27.41 dB |
+| 16 | 5,120 | 51.20× | 56.67 | 30.60 dB |
+| **64** | **8,192** | **32.00×** | **36.06** | **32.56 dB** |
+| 256 | 20,480 | 12.80× | 17.14 | 35.79 dB |
 
-We selected **K = 64** because it was the smallest tested setting that preserved both handwritten numbers. The error map shows where details were hardest to reproduce, particularly along the cable, barcode and diagonal edges.
+We selected **K = 64** because it was the smallest tested setting that preserved all three handwritten numbers. The error map shows where details were hardest to reproduce, particularly along the edges of the dark object and the curved strokes of the digits.
 
 ### Does patch size matter at the same compression ratio?
 
@@ -53,15 +53,15 @@ We adjusted K so each configuration used exactly 32,768 values, giving **8× com
 
 | Patch size | Centers | MSE | PSNR |
 |---:|---:|---:|---:|
-| 4 × 4 | 1,024 | 3.16 | 43.14 dB |
-| 8 × 8 | 448 | 9.49 | 38.36 dB |
-| 16 × 16 | 124 | 29.49 | 33.43 dB |
+| 4 × 4 | 1,024 | 5.16 | 41.01 dB |
+| 8 × 8 | 448 | 14.26 | 36.59 dB |
+| 16 × 16 | 124 | 41.29 | 31.97 dB |
 
 On this photograph, the smallest patches preserved curved strokes and diagonal edges best. Larger patches produced more visible square boundaries.
 
 ## Verification and bonus experiments
 
-- **Reference check.** With identical starting centers at K = 64, our implementation and scikit-learn both produced a within-cluster sum of squares of 4,995,852.0263 and a PSNR of 35.33011 dB. The notebook uses scikit-learn only for this check.
-- **Initialization.** Across five random seeds, PSNR varied by 0.4804 dB. Training took 43–100 iterations, with seed 0 reaching the 100-iteration limit.
-- **PCA comparison.** Five principal components achieved 37.85 dB at 12.56× compression. K-Means with 256 centers achieved 37.40 dB at 12.80×.
+- **Reference check.** With identical starting centers at K = 64, our implementation and scikit-learn both produced a within-cluster sum of squares of 9,453,071.2644 and a PSNR of 32.56047 dB. The notebook uses scikit-learn only for this check.
+- **Initialization.** Across five random seeds, PSNR varied by 0.6176 dB. Training took 34–76 iterations.
+- **PCA comparison.** Five principal components achieved 35.04 dB at 12.56× compression. K-Means with 256 centers achieved 35.79 dB at 12.80×.
 - **Worked example.** A 16 × 16 image demonstrates patch extraction, training, encoding, decoding and error measurement with numbers small enough to inspect by hand.
