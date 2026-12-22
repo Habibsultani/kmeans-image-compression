@@ -4,22 +4,77 @@ How much of a photograph can we reconstruct from just 64 small image patches? In
 
 Developed by Habib Sultani, Arman Ali, and Abdullah Alrayyis for **BİL429 — Makine Öğrenmesi** at Ondokuz Mayıs University. The notebook explanations are in Turkish.
 
-## Run the notebook
+## How to run the project
 
-Keep `image.jpeg` beside the notebook. From the repository root, create a virtual environment and start JupyterLab.
+You need **Git** and **Python 3** installed. Open a terminal and use the same terminal for all six steps.
+
+### 1. Clone the repository
+
+Download the project and enter its folder.
+
+```bash
+git clone https://github.com/Habibsultani/kmeans-image-compression.git
+cd kmeans-image-compression
+```
+
+### 2. Create a Python virtual environment
+
+This creates a local `.venv` folder for the project's Python packages.
 
 ```bash
 python -m venv .venv
 ```
 
-Activate the environment with `.\.venv\Scripts\Activate.ps1` in Windows PowerShell or `source .venv/bin/activate` on macOS and Linux. Then run
+If your computer uses `python3` or `py` instead of `python`, use that command for this step.
+
+### 3. Activate the virtual environment
+
+Run **only the command for your terminal**.
+
+**Windows PowerShell**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**Windows Command Prompt (CMD)**
+
+```bat
+.venv\Scripts\activate.bat
+```
+
+**macOS or Linux (Bash or Zsh)**
+
+```bash
+source .venv/bin/activate
+```
+
+You should now see `(.venv)` at the start of your terminal prompt.
+
+### 4. Install the required packages
+
+With the environment active, run the following command and wait for installation to finish.
 
 ```bash
 python -m pip install numpy matplotlib pillow scikit-learn ipykernel jupyterlab
+```
+
+### 5. Start JupyterLab
+
+```bash
 python -m jupyterlab
 ```
 
-Open `BIL429_22061001_20061083_23060021.ipynb`, select the environment's Python kernel, and choose **Restart Kernel and Run All Cells**. The saved outputs also let you inspect the results without running the notebook.
+Keep the terminal open. If JupyterLab doesn't open automatically, copy the local URL printed in the terminal into your browser.
+
+### 6. Run the notebook
+
+1. In JupyterLab's file browser, double-click `BIL429_22061001_20061083_23060021.ipynb`. Keep `image.jpeg` in the same folder.
+2. If prompted, select **Python 3 (ipykernel)** from the environment you just activated.
+3. Choose **Kernel → Restart Kernel and Run All Cells** and confirm.
+4. Wait for the final toy example to finish. With the included photo, the patch check in **Soru 2** should show `X shape: (4096, 64)` and a maximum reconstruction difference of `0.0`.
+
+**Running it again?** Open a terminal in the project folder, activate the environment in step 3, then follow steps 5 and 6.
 
 To try another JPEG or PNG, update `GORUNTU_YOLU` in Soru 1. Review the close-ups in Soru 4 before choosing `SECILEN` for the error analysis.
 
