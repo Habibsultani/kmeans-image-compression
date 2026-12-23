@@ -118,5 +118,5 @@ On this photograph, the smallest patches preserved curved strokes and diagonal e
 
 - **Reference check.** With identical starting centers at K = 64, our implementation and scikit-learn both produced a within-cluster sum of squares of 9,453,071.2644 and a PSNR of 32.56047 dB. The notebook uses scikit-learn only for this check.
 - **Initialization.** Across five random seeds, PSNR varied by 0.6176 dB. Training took 34–76 iterations.
-- **PCA comparison.** Five principal components achieved 35.04 dB at 12.56× compression. K-Means with 256 centers achieved 35.79 dB at 12.80×.
-- **Worked example.** A 16 × 16 image demonstrates patch extraction, training, encoding, decoding and error measurement with numbers small enough to inspect by hand.
+- **PCA comparison.** At an equal budget of 20,864 values (12.56× compression), K-Means with 262 centers achieved 35.48 dB and PCA with five components achieved 35.04 dB. We compute the PCA directions using power iteration and orthogonalization in NumPy.
+- **Worked example.** A 16 × 16 image shows the initial centers, both K-Means updates, label maps and reconstruction errors. Hand calculations trace patch 2 from its first assignment to its final squared error. Both patch sizes use 80 stored values.
